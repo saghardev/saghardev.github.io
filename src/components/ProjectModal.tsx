@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Check, ChevronLeft, ChevronRight, Download, Star, User, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Download, Star, X } from 'lucide-react'
 import type { Project } from '../data'
 import { lenis } from '../lib/scroll'
 import { icon, shot } from './Projects'
@@ -83,20 +83,15 @@ export default function ProjectModal({ p, onClose }: { p: Project; onClose: () =
         {/* Details */}
         <div className="grid gap-8 p-5 sm:p-9 md:grid-cols-[1.45fr_1fr]">
           <div>
-            <div className="mb-5 flex items-start gap-4">
+            <div className="mb-5 flex items-center gap-4">
               <img src={icon(p)} alt="" className="h-14 w-14 shrink-0 rounded-2xl shadow-lg sm:h-16 sm:w-16" />
               <div className="min-w-0">
-                <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">{p.category}</span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent">
-                    <User size={12} /> {p.ownership}
-                  </span>
-                </div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">{p.category}</p>
                 <h3 className="font-display text-xl font-bold sm:text-3xl">{p.title}</h3>
               </div>
             </div>
             <p className="leading-relaxed text-muted">{p.description}</p>
-            <h4 className="mb-3 mt-7 font-display font-semibold">End-to-End Solo Engineering Scope</h4>
+            <h4 className="mb-3 mt-7 font-display font-semibold">Systems &amp; Engineering Scope</h4>
             <ul className="space-y-2">
               {p.role.map((r, k) => (
                 <motion.li key={r} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + k * 0.05 }} className="flex items-start gap-2.5 text-sm text-muted sm:text-base">
@@ -122,7 +117,7 @@ export default function ProjectModal({ p, onClose }: { p: Project; onClose: () =
               </div>
             </div>
             <div className="rounded-2xl border border-accent/25 bg-accent/5 p-4 text-xs leading-relaxed text-muted">
-              <span className="font-semibold text-fg">Studio Production Ownership:</span> Developed solo from initial Unity architecture to live Google Play release, optimization, and monetization.
+              <span className="font-semibold text-fg">Full-Lifecycle Production:</span> Engineered from initial Unity C# architecture through gameplay, 60 FPS device optimization, monetization, and Google Play release.
             </div>
             <div>
               <h4 className="mb-3 font-display font-semibold">Tech stack</h4>

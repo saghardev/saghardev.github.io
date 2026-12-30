@@ -15,8 +15,8 @@ export default function Experience() {
       <div className="container-wide">
         <SectionTitle
           label="Career History"
-          title="5+ years shipping studio titles."
-          subtitle="Five Lahore studios — progressing from hands-on solo simulation builder to Senior Unity Engineer, AI integrator, and technical mentor."
+          title="6+ years shipping 50+ studio titles."
+          subtitle="Five Lahore studios — progressing from simulation & racing game developer to Senior Unity Engineer, AI integrator, and technical mentor."
         />
 
         <div ref={ref} className="relative">

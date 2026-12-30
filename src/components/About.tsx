@@ -82,8 +82,8 @@ export default function About() {
     <section id="about" className="container-wide relative py-20 md:py-28">
       <SectionTitle
         label="About & Hiring Value"
-        title="Solo-capable builder. Senior team multiplier."
-        subtitle="Whether taking an entire mobile game from blank Unity project to 1M+ downloads solo, or elevating an existing studio's architecture and revenue."
+        title="Full-lifecycle builder. Senior team multiplier."
+        subtitle="6+ years taking 50+ mobile games from initial Unity architecture to 3M+ downloads — elevating code quality, runtime performance, and studio revenue."
       />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
@@ -96,10 +96,10 @@ export default function About() {
         >
           <p>{profile.summary}</p>
           <p>
-            Across <span className="font-medium text-fg">simulation, racing, sports, puzzle, and hyper-casual</span> titles, I have repeatedly
-            served as the <span className="font-medium text-fg">sole Unity engineer</span> on commercial studio releases — delivering gameplay
-            mechanics, physics, UI Toolkit / uGUI flows, 60 FPS low-end device profiling, ad mediation, and analytics, while also mentoring junior
-            developers and integrating <span className="font-medium text-fg">Gemini AI backends &amp; Claude AI agentic workflows</span>.
+            Across <span className="font-medium text-fg">50+ commercial titles</span> spanning simulation, racing, sports, puzzle, and hyper-casual
+            genres, I have owned <span className="font-medium text-fg">end-to-end Unity client engineering</span> from concept to Google Play
+            launch — delivering gameplay mechanics, physics, UI Toolkit / uGUI flows, 60 FPS low-end device profiling, ad mediation, and analytics,
+            while mentoring junior developers and integrating <span className="font-medium text-fg">Gemini AI backends &amp; Claude AI agentic workflows</span>.
           </p>
 
           <div className="card spotlight flex gap-4 p-4 text-base sm:p-5" onMouseMove={spotlight}>

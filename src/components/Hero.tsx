@@ -40,7 +40,7 @@ const letter = {
 }
 
 const highlights = [
-  '100% Solo-Built Commercial Titles',
+  '50+ Commercial Games Shipped',
   '60 FPS Low-End Optimization',
   'Gemini AI Backend & Claude Agentic Workflows',
 ]
@@ -99,7 +99,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           </motion.p>
 
           <motion.p {...fade(0.68)} className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            5+ years architecting and shipping complete commercial Unity games <span className="font-semibold text-fg">solo from prototype to Google Play launch</span> — reaching{' '}
+            6+ years architecting and shipping <span className="font-semibold text-fg">50+ commercial Unity games</span> from prototype to Google Play launch — reaching{' '}
             <span className="font-semibold text-fg">3M+ players</span> with clean C# architecture, 60 FPS optimization, ad mediation, and{' '}
             <span className="font-semibold text-fg">Gemini &amp; Claude AI</span> integration.
           </motion.p>
@@ -122,7 +122,7 @@ export default function Hero({ ready }: { ready: boolean }) {
                 <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-accent to-accent-2 transition-transform duration-500 group-hover:translate-y-0" />
                 <Play size={17} className="relative fill-current" />
                 <span className="relative">Press Start</span>
-                <span className="relative hidden font-mono text-xs opacity-75 sm:inline">— solo-built games</span>
+                <span className="relative hidden font-mono text-xs opacity-75 sm:inline">— view games</span>
               </button>
             </Magnetic>
             <Magnetic>

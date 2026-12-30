@@ -46,7 +46,7 @@ export default function Contact() {
         <SectionTitle
           label="Hire & Contact"
           title="Ready to build your next hit game?"
-          subtitle="Looking for a Senior Unity Developer who can architect and ship complete commercial titles solo or lead technical execution on your team? Let's talk."
+          subtitle="Looking for a Senior Unity Developer with 6+ years and 50+ commercial games delivered from architecture to global launch? Let's talk."
         />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-10">

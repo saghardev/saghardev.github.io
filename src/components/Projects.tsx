@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { ArrowUpRight, Download, Star, User } from 'lucide-react'
+import { ArrowUpRight, Download, Layers, Star } from 'lucide-react'
 import { projects, type Category, type Project } from '../data'
 import SectionTitle from './SectionTitle'
 import ProjectModal from './ProjectModal'
@@ -62,14 +62,9 @@ function TiltCard({ p, onOpen, index }: { p: Project; onOpen: () => void; index:
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-soft">
         <Cover p={p} />
         <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-        <div className="absolute left-3.5 top-3.5 z-20 flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full bg-black/65 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white backdrop-blur">
-            {p.category}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-accent/95 px-2.5 py-1 font-mono text-[11px] font-medium text-white shadow-sm backdrop-blur">
-            <User size={11} /> Solo Dev
-          </span>
-        </div>
+        <span className="absolute left-3.5 top-3.5 z-20 rounded-full bg-black/65 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white backdrop-blur">
+          {p.category}
+        </span>
         <span className="absolute right-3.5 top-3.5 z-20 grid h-10 w-10 translate-y-2 place-items-center rounded-full bg-white text-black opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <ArrowUpRight size={18} />
         </span>
@@ -102,9 +97,9 @@ export default function Projects() {
   return (
     <section id="projects" className="container-wide relative py-20 md:py-28">
       <SectionTitle
-        label="Solo-Built Games"
-        title="Commercial games I built solo, end-to-end."
-        subtitle="Every title below was architected and developed solo for studio release on Google Play — tap any card to inspect screenshots, systems I engineered, and the tech stack."
+        label="Selected Portfolio"
+        title="Featured highlights from 50+ games."
+        subtitle="A curated showcase from 50+ commercial Unity titles delivered across racing, sports, simulation, and puzzle genres — tap any card to inspect screenshots, systems engineered, and tech stack."
       />
 
       <div className="mb-9 flex flex-wrap gap-2">
@@ -123,13 +118,25 @@ export default function Projects() {
         ))}
       </div>
 
-      <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
             <TiltCard key={p.slug} p={p} index={i} onOpen={() => setOpen(p)} />
           ))}
         </AnimatePresence>
       </motion.div>
+
+      <div className="card mt-10 flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7">
+        <div className="flex items-start gap-3.5 sm:items-center">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+            <Layers size={20} />
+          </span>
+          <p className="text-sm leading-relaxed text-muted sm:text-base">
+            Showing <span className="font-semibold text-fg">6 public Google Play highlights</span> out of{' '}
+            <span className="font-semibold text-fg">50+ commercial Unity games &amp; interactive projects</span> delivered across 6+ years of studio production.
+          </p>
+        </div>
+      </div>
 
       <AnimatePresence>{open && <ProjectModal p={open} onClose={() => setOpen(null)} />}</AnimatePresence>
     </section>

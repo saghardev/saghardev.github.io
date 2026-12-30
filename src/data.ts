@@ -12,27 +12,27 @@ export const profile = {
   resume: '/Saghar-Siddique-Resume.pdf',
   roles: [
     'Unity Game Developer',
-    'Solo Game Architect',
+    'Gameplay & Systems Architect',
     'Performance & 60 FPS Specialist',
     'Gemini & Claude AI Integrator',
     'Technical Team Mentor',
   ],
   summary:
-    'Senior Unity Game Developer with 5+ years of experience architecting and shipping commercial mobile games from empty project to millions of players. Proficient in C#, clean SOLID architecture, UniTask, Shader Graph, UI Toolkit, full-stack Firebase with Gemini AI backends, and Claude AI agentic development workflows.',
+    'Senior Unity Game Developer with 6+ years of experience architecting and shipping 50+ commercial mobile games from concept to millions of players. Proficient in C#, clean SOLID architecture, UniTask, Shader Graph, UI Toolkit, full-stack Firebase with Gemini AI backends, and Claude AI agentic development workflows.',
 }
 
 export const stats = [
-  { value: 5, suffix: '+', label: 'Years Unity Experience', tag: 'Senior Level', icon: '⏱️' },
+  { value: 6, suffix: '+', label: 'Years Unity Experience', tag: 'Senior Level', icon: '⏱️' },
+  { value: 50, suffix: '+', label: 'Games & Projects Built', tag: 'Full Lifecycle', icon: '🎮' },
   { value: 3, suffix: 'M+', label: 'Google Play Downloads', tag: 'Proven Scale', icon: '📈' },
-  { value: 100, suffix: '%', label: 'Solo-Built Featured Games', tag: 'End-to-End Ownership', icon: '🎯' },
   { value: 5, suffix: '', label: 'Studios & Teams Mentored', tag: 'Leadership', icon: '🏢' },
 ]
 
 export const recruiterPillars = [
   {
     icon: 'Rocket',
-    title: '100% Solo-to-Store Execution',
-    text: 'Every featured Google Play title below was engineered solo for studio release — owning architecture, gameplay, physics, UI/UX, optimization, monetization, and store builds.',
+    title: 'End-to-End Game Ownership',
+    text: '6+ years owning complete Unity client engineering across 50+ commercial titles — from C# architecture, gameplay, and physics to UI/UX, monetization, and Google Play release.',
   },
   {
     icon: 'Gauge',
@@ -54,8 +54,8 @@ export const recruiterPillars = [
 export const consoleLines = [
   { type: 'cmd', text: 'whoami' },
   { type: 'out', text: 'Saghar Siddique — Senior Unity Game Developer @ Bleeding Edge Studio' },
-  { type: 'cmd', text: 'cat ownership.log' },
-  { type: 'out', text: '100% solo-engineered studio titles · 3M+ players across racing, sports, sim & puzzle' },
+  { type: 'cmd', text: 'cat career.log' },
+  { type: 'out', text: '6+ years · 50+ commercial games delivered · 3M+ players across racing, sports, sim & puzzle' },
   { type: 'cmd', text: 'Debug.Log(architecture);' },
   { type: 'out', text: 'SOLID C# · UniTask · UI Toolkit · URP · 60 FPS low-end mobile optimization' },
   { type: 'cmd', text: 'Debug.Log(aiAndCloud);' },
@@ -186,7 +186,6 @@ export interface Project {
   slug: string
   title: string
   category: Category
-  ownership: string
   url: string
   rating: string
   downloads: string
@@ -206,15 +205,14 @@ export const projects: Project[] = [
     slug: 'bike-racing',
     title: 'Bike Games: Bike Racing',
     category: 'Racing',
-    ownership: 'Solo Developer · End-to-End',
     url: play('com.bike.game.bike.racing.games'),
     rating: '4.1',
     downloads: '1M+',
-    tagline: '1M+ download motorbike & wheelie stunt racer built solo.',
+    tagline: '1M+ download motorbike & wheelie stunt racer.',
     description:
-      'Commercial motorbike racing and wheelie stunt game inspired by "Mundo do Grau" street riding — engineered 100% solo for studio release and scaled past 1M+ Google Play downloads with responsive touch controls, traffic AI, and bike customization.',
+      'Commercial motorbike racing and wheelie stunt game inspired by "Mundo do Grau" street riding — engineered end-to-end from blank Unity project to Google Play release and scaled past 1M+ downloads with responsive touch controls, traffic AI, and bike customization.',
     role: [
-      'Solo-architected the entire game from blank project to 1M+ Play Store release',
+      'Architected full game client from initial project structure to 1M+ Play Store release',
       'Custom motorbike physics, wheelie balance & responsive mobile camera rig',
       'Procedural traffic systems, garage customization & Addressables asset loading',
       'Integrated Unity Ads mediation, In-App Purchases (IAP) & low-end FPS profiling',
@@ -227,15 +225,14 @@ export const projects: Project[] = [
     slug: 'football',
     title: 'Football Games 2024: Real Goal',
     category: 'Sports',
-    ownership: 'Solo Developer · End-to-End',
     url: play('com.cjump.modern.football.league.games'),
     rating: '3.3',
     downloads: '1M+',
-    tagline: 'Full 3D football league & tournament game built solo (1M+ downloads).',
+    tagline: 'Full 3D football league & tournament game (1M+ downloads).',
     description:
-      'Action-packed 3D mobile football title featuring team selection, league progression, and tournament matches — developed solo end-to-end for studio publishing, reaching over 1M+ players globally with smooth frame rates across budget Android devices.',
+      'Action-packed 3D mobile football title featuring team selection, league progression, and tournament matches — reaching over 1M+ players globally with smooth frame rates across budget Android devices.',
     role: [
-      'Built 100% solo — core match loop, stadium flow, menus & release pipeline',
+      'Engineered core match loop, stadium flow, menus & Android release pipeline',
       'Player locomotion, kicking/passing ball physics & Animator state machines',
       'Tactical AI team positioning, goalkeeper reactions & difficulty tuning',
       'AppLovin MAX ad mediation, Crashlytics stability & draw-call optimization',
@@ -248,15 +245,14 @@ export const projects: Project[] = [
     slug: 'mom-twins',
     title: 'Pregnant Mom Twins Life Sim 3D',
     category: 'Simulation',
-    ownership: 'Solo Developer · End-to-End',
     url: play('com.ZeroLoft.anime.mother.simulator.twin.babies.life'),
     rating: '3.8',
     downloads: '1M+',
-    tagline: '1M+ download 3D family life simulator engineered solo.',
+    tagline: '1M+ download 3D virtual family life simulator.',
     description:
-      '3D virtual family life simulator guiding players through story-driven daily missions, interactive home environments, and caretaking mini-games — built solo at ZeroLoft Games and scaled past 1M+ organic downloads.',
+      '3D virtual family life simulator guiding players through story-driven daily missions, interactive home environments, and caretaking mini-games — delivered at ZeroLoft Games and scaled past 1M+ organic downloads.',
     role: [
-      'Solo-developed complete mission progression, quest manager & save system',
+      'Developed complete mission progression, quest manager & persistent save system',
       'Character animations, cutscenes, NavMesh navigation & interactive props',
       'Polished uGUI HUD, onboarding tutorial flow & mini-game mechanics',
       'Memory, texture & lightmap optimization for smooth budget-phone performance',
@@ -269,15 +265,14 @@ export const projects: Project[] = [
     slug: 'onet-tile',
     title: 'Match Onet: Puzzle Tile Connect',
     category: 'Puzzle',
-    ownership: 'Solo Developer · End-to-End',
     url: play('onet.tile.match.connect.link.puzzle'),
     rating: '4.3',
     downloads: '50K+',
-    tagline: '4.3★ rated relaxing tile-connect puzzler built solo.',
+    tagline: '4.3★ rated relaxing tile-connect puzzle game.',
     description:
-      'High-retention Onet tile-matching puzzle game where players connect pairs within three path segments — crafted solo from algorithm design to UI polish, earning a 4.3★ rating and 50K+ downloads.',
+      'High-retention Onet tile-matching puzzle game where players connect pairs within three path segments — crafted from pathfinding algorithm design to UI polish, earning a 4.3★ rating and 50K+ downloads.',
     role: [
-      'Solo-engineered the 3-turn pathfinding connect algorithm & solvable board generator',
+      'Engineered the 3-turn pathfinding connect algorithm & solvable board generator',
       'Auto-shuffle deadlock detection, hint/booster economy & multi-theme skinning',
       'Zero-GC object pooling & snappy DOTween feedback for long puzzle sessions',
       'Firebase Analytics retention tracking & ad placement tuning',
@@ -291,15 +286,14 @@ export const projects: Project[] = [
     slug: 'screw-puzzle',
     title: 'Screw Puzzle: Wood Nut & Bolt',
     category: 'Puzzle',
-    ownership: 'Solo Developer · End-to-End',
     url: play('com.screw.puzzle.nut.and.bolt.game'),
     rating: '4.1',
     downloads: '10K+',
-    tagline: 'Tactile physics puzzle game engineered solo.',
+    tagline: 'Tactile physics-driven wood nut & bolt puzzler.',
     description:
-      'Physics-driven wooden nut-and-bolt brain teaser where unscrewing bolts in sequence releases swinging, colliding planks — designed and coded solo with crisp tactile juice and scalable level authoring tools.',
+      'Physics-driven wooden nut-and-bolt brain teaser where unscrewing bolts in sequence releases swinging, colliding planks — built around crisp tactile juice and scalable level authoring tools.',
     role: [
-      'Solo-built core screw/hole collision validation & multi-layer plank physics',
+      'Built core screw/hole collision validation & multi-layer plank physics',
       'Custom level editor workflow for rapid puzzle creation & difficulty balancing',
       'Tactile UI animations, haptics/audio juice with DOTween & UniTask async flows',
       'AdMob mediation integration, fast boot times & memory optimization',
@@ -313,15 +307,14 @@ export const projects: Project[] = [
     slug: 'offroad-jeep',
     title: 'Offroad 4x4 Jeep Driving',
     category: 'Racing',
-    ownership: 'Solo Developer · End-to-End',
     url: play('com.offroad.jeep.driving.games'),
     rating: '4.1',
     downloads: '1K+',
-    tagline: 'Precision 4x4 terrain & suspension driving sim built solo.',
+    tagline: 'Precision 4x4 terrain & suspension driving simulator.',
     description:
-      'Level-based 4x4 off-road driving simulator tackling steep hills, mud, and rocky obstacle courses — engineered solo with tuned WheelCollider suspension, modern UI Toolkit menus, and mobile-optimized outdoor terrains.',
+      'Level-based 4x4 off-road driving simulator tackling steep hills, mud, and rocky obstacle courses — engineered with tuned WheelCollider suspension, modern UI Toolkit menus, and mobile-optimized outdoor terrains.',
     role: [
-      'Solo-developed 4x4 drivetrain, torque curves & WheelCollider suspension physics',
+      'Developed 4x4 drivetrain, torque curves & WheelCollider suspension physics',
       'Checkpoint mission architecture, dynamic camera angles & vehicle unlocks',
       'Modern Unity UI Toolkit menus & UniTask asynchronous scene loading',
       'Terrain LOD, occlusion culling & shader optimization for stable mobile FPS',
@@ -340,7 +333,7 @@ export const experience = [
     period: 'Nov 2023 — Present',
     current: true,
     points: [
-      'Solo-architected and shipped simulation, action, and physics-puzzle 3D games end-to-end from prototype to Google Play release.',
+      'Architected and shipped simulation, action, and physics-puzzle 3D games end-to-end from prototype to Google Play release.',
       'Adopted Claude AI agentic workflows and clean SOLID / ScriptableObject patterns to accelerate prototyping, refactoring, and code quality.',
       'Migrated legacy UI screens to Unity UI Toolkit and replaced coroutines with UniTask, improving runtime performance and maintainability.',
       'Engineered ad mediation across Unity Ads, AdMob, and AppLovin MAX, refining placement strategy to boost eCPM and ARPU.',
@@ -358,7 +351,7 @@ export const experience = [
     place: 'Bahria Town, Lahore',
     period: 'Sep 2022 — Oct 2023',
     points: [
-      'Solo-developed casual, puzzle (tile-matching, bubble-shooter) and 3D construction simulation titles with polished gameplay loops and UI/UX.',
+      'Developed casual, puzzle (tile-matching, bubble-shooter) and 3D construction simulation titles end-to-end with polished gameplay loops and UI/UX.',
       'Cut draw calls, GC allocations, and asset memory footprint using Unity Profiler to achieve smooth 60 FPS on budget devices.',
       'Integrated Firebase Analytics & Crashlytics for stability monitoring and data-driven retention improvements.',
       'Mentored junior Unity developers on SOLID architecture, profiling, and clean coding standards.',
@@ -370,7 +363,7 @@ export const experience = [
     place: 'Johar Town, Lahore',
     period: 'Jul 2022 — Sep 2022',
     points: [
-      'Engineered mission-based and open-terrain gameplay systems solo with balanced progression and difficulty curves.',
+      'Engineered mission-based and open-terrain gameplay systems with balanced progression and difficulty curves.',
       'Streamlined cross-platform Android build pipelines and runtime performance optimizations.',
     ],
   },
