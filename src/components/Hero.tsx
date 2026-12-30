@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'motion/react'
-import { ArrowUpRight, Download, MapPin, Play } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Download, MapPin, Play } from 'lucide-react'
 import { profile } from '../data'
 import { scrollToId } from '../lib/scroll'
 import { useTheme } from '../lib/theme'
@@ -39,14 +39,20 @@ const letter = {
   show: (i: number) => ({ y: 0, transition: { delay: 0.15 + i * 0.035, duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } }),
 }
 
+const highlights = [
+  '100% Solo-Built Commercial Titles',
+  '60 FPS Low-End Optimization',
+  'Gemini AI Backend & Claude Agentic Workflows',
+]
+
 export default function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { margin: '0px 0px -10% 0px' })
   const theme = useTheme()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [0, 160])
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
-  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 0.75])
+  const y = useTransform(scrollYProgress, [0, 1], [0, 120])
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0])
+  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 0.85])
   const state = ready ? 'show' : 'hidden'
 
   let idx = 0
@@ -67,55 +73,70 @@ export default function Hero({ ready }: { ready: boolean }) {
   })
 
   return (
-    <section id="home" ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden pt-24">
-      <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-      <div className="pointer-events-none absolute -left-40 top-1/4 h-[500px] w-[500px] rounded-full bg-accent/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-[420px] w-[420px] rounded-full bg-accent-2/15 blur-[120px]" />
+    <section id="home" ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden pb-14 pt-24 lg:pb-16 lg:pt-28">
+      <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]" />
+      <div className="pointer-events-none absolute -left-40 top-1/4 h-[480px] w-[480px] rounded-full bg-accent/15 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-accent-2/15 blur-[130px]" />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr]">
-        <motion.div style={{ y, opacity }} className="relative z-10">
-          <motion.div {...fade(0)} className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-1.5 text-sm backdrop-blur">
+      <div className="container-wide relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-10">
+        {/* Left-aligned Name & Value Proposition */}
+        <motion.div style={{ y, opacity }} className="relative z-10 w-full text-left lg:max-w-[650px] xl:max-w-[720px]">
+          <motion.div {...fade(0)} className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-surface/80 px-4 py-1.5 text-xs font-medium backdrop-blur sm:text-sm">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
             </span>
-            Open to new opportunities
+            <span>Available for Senior Unity Roles · Remote / Relocation / Studio</span>
           </motion.div>
 
-          <h1 className="font-display text-[clamp(3.2rem,9vw,7.5rem)] font-bold leading-[0.92] tracking-tight">
+          <h1 className="font-display text-[clamp(2.85rem,7.2vw,6.75rem)] font-bold leading-[0.93] tracking-tight">
             {renderWord(profile.firstName)}
             {renderWord(profile.lastName, 'text-gradient pb-2')}
           </h1>
 
-          <motion.p {...fade(0.6)} className="mt-6 text-xl text-muted sm:text-2xl">
+          <motion.p {...fade(0.55)} className="mt-5 text-lg text-muted sm:text-2xl">
             Senior <RoleTicker start={ready} />
           </motion.p>
 
-          <motion.p {...fade(0.7)} className="mt-5 max-w-xl leading-relaxed text-muted">
-            I build polished, high-performance Unity games — from physics-heavy simulators to addictive puzzlers — played by
-            <span className="font-semibold text-fg"> 3M+ players</span> worldwide.
+          <motion.p {...fade(0.68)} className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            5+ years architecting and shipping complete commercial Unity games <span className="font-semibold text-fg">solo from prototype to Google Play launch</span> — reaching{' '}
+            <span className="font-semibold text-fg">3M+ players</span> with clean C# architecture, 60 FPS optimization, ad mediation, and{' '}
+            <span className="font-semibold text-fg">Gemini &amp; Claude AI</span> integration.
           </motion.p>
 
-          <motion.div {...fade(0.85)} className="mt-9 flex flex-wrap items-center gap-4">
+          <motion.div {...fade(0.76)} className="mt-5 flex flex-wrap gap-2">
+            {highlights.map((item) => (
+              <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs font-medium text-fg/90 backdrop-blur">
+                <CheckCircle2 size={13} className="shrink-0 text-accent" />
+                {item}
+              </span>
+            ))}
+          </motion.div>
+
+          <motion.div {...fade(0.85)} className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
             <Magnetic>
               <button
                 onClick={() => scrollToId('projects')}
-                className="group relative flex items-center gap-3 overflow-hidden rounded-full bg-accent px-7 py-4 font-semibold text-white shadow-[0_10px_40px_-10px_var(--accent)]"
+                className="group relative flex items-center gap-3 overflow-hidden rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_var(--accent)] sm:px-7 sm:py-4 sm:text-base"
               >
                 <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-accent to-accent-2 transition-transform duration-500 group-hover:translate-y-0" />
-                <Play size={18} className="relative fill-current" />
+                <Play size={17} className="relative fill-current" />
                 <span className="relative">Press Start</span>
-                <span className="relative hidden font-mono text-xs opacity-70 sm:inline">— view games</span>
+                <span className="relative hidden font-mono text-xs opacity-75 sm:inline">— solo-built games</span>
               </button>
             </Magnetic>
             <Magnetic>
-              <a href={profile.resume} download className="flex items-center gap-2 rounded-full border border-line bg-surface/60 px-6 py-4 font-semibold backdrop-blur transition-colors hover:border-accent">
-                <Download size={18} /> Resume
+              <a
+                href={profile.resume}
+                download
+                className="flex items-center gap-2 rounded-full border border-line bg-surface/80 px-5 py-3.5 text-sm font-semibold backdrop-blur transition-colors hover:border-accent sm:px-6 sm:py-4 sm:text-base"
+              >
+                <Download size={17} /> Download CV
               </a>
             </Magnetic>
           </motion.div>
 
-          <motion.div {...fade(1)} className="mt-10 flex items-center gap-5 text-sm text-muted">
+          <motion.div {...fade(0.98)} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
             <span className="flex items-center gap-1.5">
               <MapPin size={15} /> Lahore, Pakistan
             </span>
@@ -126,19 +147,20 @@ export default function Hero({ ready }: { ready: boolean }) {
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="text-lg transition-colors hover:text-fg" aria-label="LinkedIn">
               <LinkedinIcon />
             </a>
-            <button onClick={() => scrollToId('contact')} className="flex items-center gap-1 transition-colors hover:text-fg">
-              Let's talk <ArrowUpRight size={15} />
+            <button onClick={() => scrollToId('contact')} className="flex items-center gap-1 font-medium text-fg transition-colors hover:text-accent">
+              Hire / Contact <ArrowUpRight size={15} />
             </button>
           </motion.div>
         </motion.div>
 
-        <div className="pointer-events-none absolute inset-0 -z-0 translate-x-[18%] opacity-15 dark:opacity-30 lg:pointer-events-auto lg:relative lg:inset-auto lg:h-[560px] lg:translate-x-0 lg:opacity-100">
+        {/* Right-aligned Interactive 3D Ring Model — responsive & uncut on every device */}
+        <div className="relative w-full sm:mx-auto sm:max-w-[520px] lg:mx-0 lg:ml-auto lg:w-[46%] lg:max-w-[680px]">
           <motion.div
             style={{ scale: sceneScale }}
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 1.2, delay: 0.3 }}
-            className="h-full w-full"
+            transition={{ duration: 1.1, delay: 0.25 }}
+            className="h-[300px] w-full sm:h-[380px] lg:h-[540px] xl:h-[600px]"
           >
             <Suspense fallback={null}>{ready && <HeroScene dark={theme === 'dark'} active={inView} />}</Suspense>
           </motion.div>
@@ -149,12 +171,12 @@ export default function Hero({ ready }: { ready: boolean }) {
         onClick={() => scrollToId('about')}
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted sm:flex"
+        transition={{ delay: 1.3 }}
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.25em] text-muted lg:flex"
         aria-label="Scroll down"
       >
-        <span className="flex h-10 w-6 justify-center rounded-full border border-line pt-2">
-          <motion.span className="h-2 w-1 rounded-full bg-accent" animate={{ y: [0, 12, 0] }} transition={{ repeat: Infinity, duration: 1.6 }} />
+        <span className="flex h-9 w-5 justify-center rounded-full border border-line pt-1.5">
+          <motion.span className="h-2 w-1 rounded-full bg-accent" animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 1.6 }} />
         </span>
         Scroll
       </motion.button>

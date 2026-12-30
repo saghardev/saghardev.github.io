@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'motion/react'
-import { GraduationCap, Info, Terminal, TriangleAlert, ChevronRight } from 'lucide-react'
-import { consoleLines, education, hobbies, profile } from '../data'
+import { Bot, ChevronRight, Gauge, GraduationCap, Info, Rocket, Terminal, TrendingUp, TriangleAlert } from 'lucide-react'
+import { consoleLines, education, hobbies, profile, recruiterPillars } from '../data'
 import SectionTitle from './SectionTitle'
+import { spotlight } from './Skills'
+
+const pillarIcons = { Rocket, Gauge, TrendingUp, Bot }
 
 function UnityConsole() {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
+  const inView = useInView(ref, { once: true, margin: '-80px' })
   const [line, setLine] = useState(0)
   const [chars, setChars] = useState(0)
 
@@ -17,28 +20,28 @@ function UnityConsole() {
       const t = window.setTimeout(() => {
         setLine((l) => l + 1)
         setChars(0)
-      }, 280)
+      }, 260)
       return () => window.clearTimeout(t)
     }
     if (chars < current.text.length) {
-      const t = window.setTimeout(() => setChars((c) => c + 1), 45)
+      const t = window.setTimeout(() => setChars((c) => c + 1), 40)
       return () => window.clearTimeout(t)
     }
     const t = window.setTimeout(() => {
       setLine((l) => l + 1)
       setChars(0)
-    }, 250)
+    }, 220)
     return () => window.clearTimeout(t)
   }, [inView, line, chars])
 
   return (
-    <div ref={ref} className="card overflow-hidden font-mono text-[13px] shadow-2xl shadow-black/10">
+    <div ref={ref} className="card overflow-hidden font-mono text-xs shadow-2xl shadow-black/5 sm:text-[13px]">
       <div className="flex items-center gap-2 border-b border-line bg-bg-soft px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
         <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
         <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 flex items-center gap-1.5 text-xs text-muted">
-          <Terminal size={13} /> Console — Saghar.cs
+        <span className="ml-2 flex items-center gap-1.5 truncate text-xs text-muted sm:ml-3">
+          <Terminal size={13} className="shrink-0" /> Console — Saghar.cs
         </span>
         <span className="ml-auto hidden gap-3 text-[11px] text-muted sm:flex">
           <span>Clear</span>
@@ -46,7 +49,7 @@ function UnityConsole() {
           <span className="text-accent">Error Pause</span>
         </span>
       </div>
-      <div className="min-h-[330px] space-y-2.5 p-5">
+      <div className="min-h-[290px] space-y-2.5 p-4 sm:min-h-[330px] sm:p-5">
         {consoleLines.slice(0, line + 1).map((l, i) => {
           const typing = i === line
           const text = l.type === 'cmd' && typing ? l.text.slice(0, chars) : l.text
@@ -56,7 +59,7 @@ function UnityConsole() {
               {l.type === 'cmd' && <ChevronRight size={15} className="mt-0.5 shrink-0 text-accent" />}
               {l.type === 'out' && <Info size={14} className="mt-0.5 shrink-0 text-muted" />}
               {l.type === 'warn' && <TriangleAlert size={14} className="mt-0.5 shrink-0 text-amber-500" />}
-              <span className={l.type === 'cmd' ? 'text-fg' : l.type === 'warn' ? 'text-amber-500' : 'text-muted'}>
+              <span className={`break-words ${l.type === 'cmd' ? 'text-fg' : l.type === 'warn' ? 'text-amber-500' : 'text-muted'}`}>
                 {text}
                 {typing && <span className="blink ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-accent" />}
               </span>
@@ -76,25 +79,31 @@ function UnityConsole() {
 
 export default function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
-      <SectionTitle index="01" label="About me" title="Turning ideas into games players love." />
-      <div className="grid gap-12 lg:grid-cols-2">
+    <section id="about" className="container-wide relative py-20 md:py-28">
+      <SectionTitle
+        label="About & Hiring Value"
+        title="Solo-capable builder. Senior team multiplier."
+        subtitle="Whether taking an entire mobile game from blank Unity project to 1M+ downloads solo, or elevating an existing studio's architecture and revenue."
+      />
+
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="space-y-6 text-lg leading-relaxed text-muted"
+          className="min-w-0 space-y-5 text-base leading-relaxed text-muted sm:text-lg"
         >
           <p>{profile.summary}</p>
           <p>
-            I've worked across <span className="text-fg">simulation, racing, sports, puzzle and hyper-casual</span> genres — owning
-            everything from gameplay systems and physics to UI Toolkit migrations, ad mediation, analytics and full-stack Firebase with
-            Gemini AI. I love mentoring teams and taking projects <span className="text-fg">from prototype to launch</span>.
+            Across <span className="font-medium text-fg">simulation, racing, sports, puzzle, and hyper-casual</span> titles, I have repeatedly
+            served as the <span className="font-medium text-fg">sole Unity engineer</span> on commercial studio releases — delivering gameplay
+            mechanics, physics, UI Toolkit / uGUI flows, 60 FPS low-end device profiling, ad mediation, and analytics, while also mentoring junior
+            developers and integrating <span className="font-medium text-fg">Gemini AI backends &amp; Claude AI agentic workflows</span>.
           </p>
 
-          <div className="card spotlight flex gap-4 p-5 text-base">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+          <div className="card spotlight flex gap-4 p-4 text-base sm:p-5" onMouseMove={spotlight}>
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent sm:h-12 sm:w-12">
               <GraduationCap size={22} />
             </span>
             <div>
@@ -102,22 +111,51 @@ export default function About() {
                 {education.degree} · {education.year}
               </p>
               <p className="text-sm">{education.school}</p>
-              <p className="mt-2 text-sm">{education.project}</p>
+              <p className="mt-1.5 text-sm">{education.project}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-2">
             {hobbies.map((h) => (
-              <span key={h} className="rounded-full border border-line px-4 py-1.5 text-sm">
+              <span key={h} className="rounded-full border border-line bg-surface px-4 py-1.5 text-sm">
                 {h}
               </span>
             ))}
           </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 40, rotate: 1.5 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.8 }}
+        >
           <UnityConsole />
         </motion.div>
+      </div>
+
+      {/* Recruiter Value-Addition Grid */}
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {recruiterPillars.map((p, i) => {
+          const Icon = pillarIcons[p.icon as keyof typeof pillarIcons]
+          return (
+            <motion.div
+              key={p.title}
+              onMouseMove={spotlight}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ delay: i * 0.08, duration: 0.55 }}
+              className="card spotlight p-5 transition-colors hover:border-accent/40 sm:p-6"
+            >
+              <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-accent/15 to-accent-2/15 text-accent">
+                <Icon size={20} />
+              </span>
+              <h3 className="font-display text-lg font-semibold text-fg">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+            </motion.div>
+          )
+        })}
       </div>
     </section>
   )

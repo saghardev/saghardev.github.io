@@ -76,12 +76,12 @@ export default function Navbar({ show }: { show: boolean }) {
           scrolled ? 'border-b border-line bg-bg/70 backdrop-blur-xl' : 'bg-transparent'
         }`}
       >
-        <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+        <nav className="container-wide flex h-[72px] items-center justify-between">
           <button onClick={() => go('home')} className="group flex items-center gap-2.5" aria-label="Home">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 font-display text-sm font-bold text-white transition-transform group-hover:rotate-12">
               SS
             </span>
-            <span className="hidden font-display text-base font-semibold sm:block">
+            <span className="font-display text-base font-semibold">
               Saghar<span className="text-accent">.</span>dev
             </span>
           </button>

@@ -71,6 +71,12 @@ body {
 }
 
 /* ---------- Utilities ---------- */
+.container-wide {
+  width: 100%;
+  max-width: 1640px;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 3.75vw, 4.25rem);
+}
 .text-gradient {
   background: linear-gradient(100deg, var(--accent) 0%, #8b5cf6 50%, var(--accent-2) 100%);
   -webkit-background-clip: text;

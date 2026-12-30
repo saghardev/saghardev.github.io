@@ -9,7 +9,7 @@ const getTheme = (): Theme => (document.documentElement.classList.contains('dark
 function applyTheme(t: Theme) {
   document.documentElement.classList.toggle('dark', t === 'dark')
   try {
-    localStorage.setItem('theme', t)
+    localStorage.setItem('saghar-theme', t)
   } catch {
     /* ignore */
   }

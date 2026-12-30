@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUp, Check, Copy, LoaderCircle, Mail, MapPin, Send } from 'lucide-react'
+import { ArrowUp, Briefcase, Check, Copy, Download, Globe, LoaderCircle, Mail, MapPin, Send } from 'lucide-react'
 import { profile } from '../data'
 import { scrollToId } from '../lib/scroll'
 import SectionTitle from './SectionTitle'
@@ -37,27 +37,47 @@ export default function Contact() {
     }
   }
 
-  const input = 'w-full rounded-xl border border-line bg-bg px-4 py-3.5 outline-none transition-colors placeholder:text-muted/60 focus:border-accent'
+  const input = 'w-full rounded-xl border border-line bg-bg px-4 py-3.5 text-sm sm:text-base outline-none transition-colors placeholder:text-muted/60 focus:border-accent'
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24 md:py-32">
+    <section id="contact" className="relative overflow-hidden py-20 md:py-28">
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-accent/10 blur-[140px]" />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionTitle index="05" label="Contact" title="Ready for the next level?" subtitle="Have a game to build, a team to level up or a role to fill? My inbox is always open." />
+      <div className="container-wide relative">
+        <SectionTitle
+          label="Hire & Contact"
+          title="Ready to build your next hit game?"
+          subtitle="Looking for a Senior Unity Developer who can architect and ship complete commercial titles solo or lead technical execution on your team? Let's talk."
+        />
 
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="space-y-4">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-10">
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="min-w-0 space-y-4">
+            <div className="card p-5">
+              <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
+                <Briefcase size={14} /> Recruiter Quick Snapshot
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs font-medium">
+                {['Full-Time Senior Role', 'Remote Worldwide', 'Relocation / Hybrid', 'Contract & Studio Consulting'].map((tag) => (
+                  <span key={tag} className="rounded-lg border border-line bg-bg px-3 py-1.5 text-fg/90">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
+                <Globe size={13} className="shrink-0 text-accent" /> Fast response for interviews, technical assessments &amp; studio discussions.
+              </p>
+            </div>
+
             <div className="card flex items-center gap-4 p-5">
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent/10 text-accent">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
                 <Mail size={20} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-muted">Email</p>
+                <p className="text-xs text-muted">Direct Email</p>
                 <a href={`mailto:${profile.email}`} className="block truncate font-medium hover:text-accent">
                   {profile.email}
                 </a>
               </div>
-              <button onClick={copy} aria-label="Copy email" className="grid h-10 w-10 place-items-center rounded-full border border-line transition-colors hover:border-accent">
+              <button onClick={copy} aria-label="Copy email" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line transition-colors hover:border-accent">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span key={String(copied)} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
                     {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
@@ -65,8 +85,9 @@ export default function Contact() {
                 </AnimatePresence>
               </button>
             </div>
+
             <div className="card flex items-center gap-4 p-5">
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent-2/10 text-accent-2">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-2/10 text-accent-2">
                 <MapPin size={20} />
               </span>
               <div>
@@ -74,17 +95,23 @@ export default function Contact() {
                 <p className="font-medium">{profile.location}</p>
               </div>
             </div>
-            <div className="flex gap-3 pt-2">
+
+            <div className="flex flex-wrap gap-3 pt-1">
               {[
                 { href: profile.linkedin, label: 'LinkedIn', Icon: LinkedinIcon },
                 { href: profile.github, label: 'GitHub', Icon: GithubIcon },
               ].map(({ href, label, Icon }) => (
                 <Magnetic key={label}>
-                  <a href={href} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+                  <a href={href} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent">
                     <Icon className="text-base" /> {label}
                   </a>
                 </Magnetic>
               ))}
+              <Magnetic>
+                <a href={profile.resume} download className="flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-semibold text-bg transition-transform hover:scale-[1.02]">
+                  <Download size={16} /> Resume PDF
+                </a>
+              </Magnetic>
             </div>
           </motion.div>
 
@@ -94,17 +121,17 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="card space-y-4 p-6 sm:p-8"
+            className="card min-w-0 space-y-4 p-5 sm:p-8"
           >
             <input type="hidden" name="_subject" value="New message from your portfolio!" />
             <input type="hidden" name="_template" value="table" />
             <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
             <div className="grid gap-4 sm:grid-cols-2">
               <input required name="name" placeholder="Your name" className={input} />
-              <input required type="email" name="email" placeholder="Your email" className={input} />
+              <input required type="email" name="email" placeholder="Your work email" className={input} />
             </div>
-            <input name="company" placeholder="Company / Studio (optional)" className={input} />
-            <textarea required name="message" rows={5} placeholder="Tell me about your project or role…" className={`${input} resize-none`} />
+            <input name="company" placeholder="Company / Studio & Role (optional)" className={input} />
+            <textarea required name="message" rows={5} placeholder="Tell me about your role, studio, or game project…" className={`${input} resize-none`} />
             <button
               disabled={status === 'sending'}
               className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-accent py-4 font-semibold text-white disabled:opacity-70"
@@ -137,9 +164,9 @@ export default function Contact() {
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-muted sm:flex-row sm:px-8">
+      <div className="container-wide flex flex-col items-center justify-between gap-4 py-8 text-center text-sm text-muted sm:flex-row sm:text-left">
         <p>
-          © {new Date().getFullYear()} {profile.name}. Built with React, Three.js & a game-dev mindset.
+          © {new Date().getFullYear()} {profile.name} · Senior Unity Game Developer. Built with React, Three.js &amp; a game-dev mindset.
         </p>
         <button onClick={() => scrollToId('home')} className="group flex items-center gap-2 transition-colors hover:text-fg">
           Back to top
