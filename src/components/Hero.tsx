@@ -100,7 +100,7 @@ export default function Hero({ ready }: { ready: boolean }) {
 
           <motion.p {...fade(0.68)} className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             6+ years architecting and shipping <span className="font-semibold text-fg">50+ commercial Unity games</span> from prototype to Google Play launch — reaching{' '}
-            <span className="font-semibold text-fg">3M+ players</span> with clean C# architecture, 60 FPS optimization, ad mediation, and{' '}
+            <span className="font-semibold text-fg">100M+ players</span> with clean C# architecture, 60 FPS optimization, ad mediation, and{' '}
             <span className="font-semibold text-fg">Gemini &amp; Claude AI</span> integration.
           </motion.p>
 

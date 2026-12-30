@@ -110,10 +110,19 @@ export default function ProjectModal({ p, onClose }: { p: Project; onClose: () =
                 <p className="text-xs text-muted">Google Play Downloads</p>
               </div>
               <div className="rounded-2xl border border-line bg-bg p-4">
-                <p className="flex items-center gap-1.5 font-display text-2xl font-bold">
-                  {p.rating} <Star size={18} className="fill-amber-400 text-amber-400" />
-                </p>
-                <p className="text-xs text-muted">Player Rating</p>
+                {p.rating ? (
+                  <>
+                    <p className="flex items-center gap-1.5 font-display text-2xl font-bold">
+                      {p.rating} <Star size={18} className="fill-amber-400 text-amber-400" />
+                    </p>
+                    <p className="text-xs text-muted">Player Rating</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-display text-xl font-bold">Live</p>
+                    <p className="text-xs text-muted">Google Play Store</p>
+                  </>
+                )}
               </div>
             </div>
             <div className="rounded-2xl border border-accent/25 bg-accent/5 p-4 text-xs leading-relaxed text-muted">

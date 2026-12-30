@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { ArrowUpRight, Download, Layers, Star } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ChevronUp, Download, Layers, Star } from 'lucide-react'
 import { projects, type Category, type Project } from '../data'
 import SectionTitle from './SectionTitle'
 import ProjectModal from './ProjectModal'
 
-const filters: ('All' | Category)[] = ['All', 'Racing', 'Sports', 'Simulation', 'Puzzle']
+const filters: ('All' | Category)[] = ['All', 'Action & FPS', 'Simulation & Idle', 'Racing & Sports', 'Puzzle & Board']
+const INITIAL_COUNT = 9
 
 export const shot = (p: Project, n: number) => `/games/${p.slug}/shot${n}.jpg`
 export const icon = (p: Project) => `/games/${p.slug}/icon.webp`
@@ -44,7 +45,7 @@ function TiltCard({ p, onOpen, index }: { p: Project; onOpen: () => void; index:
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.92 }}
-      transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay: Math.min(index, 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }}
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect()
@@ -78,9 +79,13 @@ function TiltCard({ p, onOpen, index }: { p: Project; onOpen: () => void; index:
             <span className="flex items-center gap-1 font-semibold text-fg">
               <Download size={13} className="text-accent" /> {p.downloads}
             </span>
-            <span className="flex items-center gap-1">
-              <Star size={13} className="fill-amber-400 text-amber-400" /> {p.rating}
-            </span>
+            {p.rating ? (
+              <span className="flex items-center gap-1">
+                <Star size={13} className="fill-amber-400 text-amber-400" /> {p.rating}
+              </span>
+            ) : (
+              <span>Google Play</span>
+            )}
             <span className="text-accent">Inspect →</span>
           </div>
         </div>
@@ -91,15 +96,18 @@ function TiltCard({ p, onOpen, index }: { p: Project; onOpen: () => void; index:
 
 export default function Projects() {
   const [filter, setFilter] = useState<(typeof filters)[number]>('All')
+  const [showAll, setShowAll] = useState(false)
   const [open, setOpen] = useState<Project | null>(null)
-  const list = projects.filter((p) => filter === 'All' || p.category === filter)
+
+  const filtered = projects.filter((p) => filter === 'All' || p.category === filter)
+  const visible = filter === 'All' && !showAll ? filtered.slice(0, INITIAL_COUNT) : filtered
 
   return (
     <section id="projects" className="container-wide relative py-20 md:py-28">
       <SectionTitle
         label="Selected Portfolio"
-        title="Featured highlights from 50+ games."
-        subtitle="A curated showcase from 50+ commercial Unity titles delivered across racing, sports, simulation, and puzzle genres — tap any card to inspect screenshots, systems engineered, and tech stack."
+        title="14 live highlights from 50+ games."
+        subtitle="A curated showcase from 50+ commercial Unity titles reaching 100M+ downloads across FPS, simulation, racing, sports, idle, board, and puzzle genres — tap any card to inspect screenshots and systems."
       />
 
       <div className="mb-9 flex flex-wrap gap-2">
@@ -120,11 +128,30 @@ export default function Projects() {
 
       <motion.div layout className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {list.map((p, i) => (
+          {visible.map((p, i) => (
             <TiltCard key={p.slug} p={p} index={i} onOpen={() => setOpen(p)} />
           ))}
         </AnimatePresence>
       </motion.div>
+
+      {filter === 'All' && filtered.length > INITIAL_COUNT && (
+        <div className="mt-9 flex justify-center">
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
+          >
+            {showAll ? (
+              <>
+                Show Top {INITIAL_COUNT} Highlights <ChevronUp size={16} />
+              </>
+            ) : (
+              <>
+                Show All {filtered.length} Featured Games (+{filtered.length - INITIAL_COUNT} more) <ChevronDown size={16} />
+              </>
+            )}
+          </button>
+        </div>
+      )}
 
       <div className="card mt-10 flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7">
         <div className="flex items-start gap-3.5 sm:items-center">
@@ -132,7 +159,7 @@ export default function Projects() {
             <Layers size={20} />
           </span>
           <p className="text-sm leading-relaxed text-muted sm:text-base">
-            Showing <span className="font-semibold text-fg">6 public Google Play highlights</span> out of{' '}
+            Showing <span className="font-semibold text-fg">14 live Google Play highlights (100M+ combined downloads)</span> out of{' '}
             <span className="font-semibold text-fg">50+ commercial Unity games &amp; interactive projects</span> delivered across 6+ years of studio production.
           </p>
         </div>
