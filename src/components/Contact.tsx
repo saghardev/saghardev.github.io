@@ -1,17 +1,19 @@
 import { useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUp, Briefcase, Check, Copy, Download, Globe, LoaderCircle, Mail, MapPin, Send } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Briefcase, Check, Copy, Download, Globe, LoaderCircle, Mail, MapPin, Send } from 'lucide-react'
 import { profile } from '../data'
 import { scrollToId } from '../lib/scroll'
 import SectionTitle from './SectionTitle'
 import Magnetic from './Magnetic'
 import { GithubIcon, LinkedinIcon } from './BrandIcons'
 
-type Status = 'idle' | 'sending' | 'sent' | 'error'
+type Status = 'idle' | 'sending' | 'sent' | 'compose'
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle')
   const [copied, setCopied] = useState(false)
+  const [gmailUrl, setGmailUrl] = useState('')
+  const [mailtoUrl, setMailtoUrl] = useState('')
 
   const copy = async () => {
     await navigator.clipboard.writeText(profile.email)
@@ -19,22 +21,79 @@ export default function Contact() {
     window.setTimeout(() => setCopied(false), 1800)
   }
 
+  const openDirectCompose = (data: FormData) => {
+    const name = String(data.get('name') || '').trim()
+    const email = String(data.get('email') || '').trim()
+    const company = String(data.get('company') || '').trim()
+    const message = String(data.get('message') || '').trim()
+
+    const subject = `Portfolio Inquiry from ${name}${company ? ` (${company})` : ''}`
+    const body = `${message}\n\n---\nName: ${name}\nEmail: ${email}${company ? `\nCompany / Role: ${company}` : ''}`
+
+    const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+
+    setMailtoUrl(mailto)
+    setGmailUrl(gmail)
+    setStatus('compose')
+    window.location.href = mailto
+  }
+
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
-    setStatus('sending')
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
-      })
-      if (!res.ok) throw new Error()
-      setStatus('sent')
-      form.reset()
-    } catch {
-      setStatus('error')
+    const formData = new FormData(form)
+    if (formData.get('_honey')) return
+
+    // 1. Silent in-page submission when Web3Forms or Formspree is configured
+    if (profile.web3formsKey) {
+      setStatus('sending')
+      try {
+        const payload = {
+          access_key: profile.web3formsKey,
+          subject: `New Portfolio Message from ${formData.get('name')}`,
+          from_name: String(formData.get('name') || ''),
+          name: String(formData.get('name') || ''),
+          email: String(formData.get('email') || ''),
+          company: String(formData.get('company') || ''),
+          message: String(formData.get('message') || ''),
+        }
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        })
+        const json = (await res.json()) as { success?: boolean }
+        if (!res.ok || !json.success) throw new Error()
+        setStatus('sent')
+        form.reset()
+        return
+      } catch {
+        openDirectCompose(formData)
+        return
+      }
     }
+
+    if (profile.formspreeId) {
+      setStatus('sending')
+      try {
+        const res = await fetch(`https://formspree.io/f/${profile.formspreeId}`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData,
+        })
+        if (!res.ok) throw new Error()
+        setStatus('sent')
+        form.reset()
+        return
+      } catch {
+        openDirectCompose(formData)
+        return
+      }
+    }
+
+    // 2. Reliable zero-backend direct compose (Mail app + 1-click Gmail Web option)
+    openDirectCompose(formData)
   }
 
   const input = 'w-full rounded-xl border border-line bg-bg px-4 py-3.5 text-sm sm:text-base outline-none transition-colors placeholder:text-muted/60 focus:border-accent'
@@ -126,8 +185,6 @@ export default function Contact() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="card min-w-0 space-y-4 p-5 sm:p-8"
           >
-            <input type="hidden" name="_subject" value="New message from your portfolio!" />
-            <input type="hidden" name="_template" value="table" />
             <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
             <div className="grid gap-4 sm:grid-cols-2">
               <input required name="name" placeholder="Your name" className={input} />
@@ -147,14 +204,37 @@ export default function Contact() {
             </button>
             <AnimatePresence>
               {status === 'sent' && (
-                <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-center text-sm text-emerald-500">
+                <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-center text-sm font-medium text-emerald-600 dark:text-emerald-400">
                   ✓ Message sent — I'll get back to you soon!
                 </motion.p>
               )}
-              {status === 'error' && (
-                <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-center text-sm text-red-500">
-                  Something went wrong. Please email me directly.
-                </motion.p>
+              {status === 'compose' && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-center text-xs sm:text-sm"
+                >
+                  <p className="font-medium text-emerald-700 dark:text-emerald-300">
+                    ✓ Message prepared in your mail app — hit Send to deliver!
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2.5">
+                    <a
+                      href={gmailUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                    >
+                      Send via Gmail Web <ArrowUpRight size={13} />
+                    </a>
+                    <a
+                      href={mailtoUrl}
+                      className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent"
+                    >
+                      Re-open Mail App
+                    </a>
+                  </div>
+                </motion.div>
               )}
             </AnimatePresence>
           </motion.form>
