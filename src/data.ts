@@ -8,7 +8,7 @@ export const profile = {
   location: 'Lahore, Punjab, Pakistan',
   email: 'muhammadsaghar169@gmail.com',
   // Optional: paste a free key from https://web3forms.com or form ID from https://formspree.io for silent in-page delivery
-  web3formsKey: '',
+  web3formsKey: '855f9259-6a20-47b0-b0d8-87c09c065ec4',
   formspreeId: '',
   github: 'https://github.com/saghardev',
   linkedin: 'https://www.linkedin.com/in/saghar-siddique-%F0%9F%87%B5%F0%9F%87%B8-b3483a1ba',

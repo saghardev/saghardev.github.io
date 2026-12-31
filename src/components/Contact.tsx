@@ -49,19 +49,24 @@ export default function Contact() {
     if (profile.web3formsKey) {
       setStatus('sending')
       try {
-        const payload = {
-          access_key: profile.web3formsKey,
-          subject: `New Portfolio Message from ${formData.get('name')}`,
-          from_name: String(formData.get('name') || ''),
-          name: String(formData.get('name') || ''),
-          email: String(formData.get('email') || ''),
-          company: String(formData.get('company') || ''),
-          message: String(formData.get('message') || ''),
-        }
+        const name = String(formData.get('name') || '').trim()
+        const email = String(formData.get('email') || '').trim()
+        const company = String(formData.get('company') || '').trim()
+        const message = String(formData.get('message') || '').trim()
+
+        const payload = new FormData()
+        payload.append('access_key', profile.web3formsKey)
+        payload.append('subject', `New Portfolio Message from ${name}${company ? ` (${company})` : ''}`)
+        payload.append('from_name', name)
+        payload.append('name', name)
+        payload.append('email', email)
+        if (company) payload.append('company', company)
+        payload.append('message', message)
+
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload),
+          headers: { Accept: 'application/json' },
+          body: payload,
         })
         const json = (await res.json()) as { success?: boolean }
         if (!res.ok || !json.success) throw new Error()
