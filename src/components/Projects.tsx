@@ -73,7 +73,7 @@ function TiltCard({ p, onOpen, index }: { p: Project; onOpen: () => void; index:
       <div className="flex gap-3.5 p-4 sm:gap-4 sm:p-5">
         <img src={icon(p)} alt="" className="h-13 w-13 shrink-0 rounded-2xl shadow-md sm:h-14 sm:w-14" loading="lazy" />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-display text-lg font-semibold">{p.title}</h3>
+          <h3 className="line-clamp-2 font-display text-lg font-semibold leading-snug">{p.title}</h3>
           <p className="mt-1 line-clamp-2 text-sm text-muted">{p.tagline}</p>
           <div className="mt-3 flex flex-wrap items-center gap-3 font-mono text-xs text-muted sm:gap-4">
             <span className="flex items-center gap-1 font-semibold text-fg">

@@ -57,7 +57,7 @@ export default function Hero({ ready }: { ready: boolean }) {
 
   let idx = 0
   const renderWord = (w: string, className = '') => (
-    <span className={`block overflow-hidden ${className}`}>
+    <span aria-hidden="true" className={`block overflow-hidden ${className}`}>
       {w.split('').map((c) => (
         <motion.span key={idx} custom={idx++} variants={letter} initial="hidden" animate={state} className="inline-block">
           {c}
@@ -89,7 +89,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             <span>Available for Senior Unity Roles · Remote / Relocation / Studio</span>
           </motion.div>
 
-          <h1 className="font-display text-[clamp(2.85rem,7.2vw,6.75rem)] font-bold leading-[0.93] tracking-tight">
+          <h1 aria-label={profile.name} className="font-display text-[clamp(2.85rem,7.2vw,6.75rem)] font-bold leading-[0.93] tracking-tight">
             {renderWord(profile.firstName)}
             {renderWord(profile.lastName, 'text-gradient pb-2')}
           </h1>

@@ -67,17 +67,20 @@ export default function Contact() {
               </p>
             </div>
 
-            <div className="card flex items-center gap-4 p-5">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+            <div className="card flex items-center gap-3.5 p-4 sm:gap-4 sm:p-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent sm:h-12 sm:w-12">
                 <Mail size={20} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-muted">Direct Email</p>
-                <a href={`mailto:${profile.email}`} className="block truncate font-medium hover:text-accent">
+                <p className="flex items-center gap-2 text-xs text-muted">
+                  <span>Direct Email</span>
+                  {copied && <span role="status" className="font-semibold text-emerald-600 dark:text-emerald-400">✓ Copied!</span>}
+                </p>
+                <a href={`mailto:${profile.email}`} className="block break-all text-[13px] font-medium hover:text-accent sm:text-base">
                   {profile.email}
                 </a>
               </div>
-              <button onClick={copy} aria-label="Copy email" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line transition-colors hover:border-accent">
+              <button onClick={copy} aria-label={copied ? 'Email copied to clipboard' : 'Copy email'} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line transition-colors hover:border-accent">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span key={String(copied)} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
                     {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
