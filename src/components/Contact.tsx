@@ -176,7 +176,7 @@ export default function Contact() {
               ))}
               <Magnetic>
                 <a href={profile.resume} download className="flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-semibold text-bg transition-transform hover:scale-[1.02]">
-                  <Download size={16} /> Resume PDF
+                  <Download size={16} /> Download Resume
                 </a>
               </Magnetic>
             </div>

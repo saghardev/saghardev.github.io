@@ -113,44 +113,69 @@ export default function Hero({ ready }: { ready: boolean }) {
             ))}
           </motion.div>
 
-          <motion.div {...fade(0.85)} className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
-            <Magnetic>
-              <button
-                onClick={() => scrollToId('projects')}
-                className="group relative flex items-center gap-3 overflow-hidden rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_var(--accent)] sm:px-7 sm:py-4 sm:text-base"
-              >
-                <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-accent to-accent-2 transition-transform duration-500 group-hover:translate-y-0" />
-                <Play size={17} className="relative fill-current" />
-                <span className="relative">Press Start</span>
-                <span className="relative hidden font-mono text-xs opacity-75 sm:inline">— view games</span>
-              </button>
-            </Magnetic>
-            <Magnetic>
-              <a
-                href={profile.resume}
-                download
-                className="flex items-center gap-2 rounded-full border border-line bg-surface/80 px-5 py-3.5 text-sm font-semibold backdrop-blur transition-colors hover:border-accent sm:px-6 sm:py-4 sm:text-base"
-              >
-                <Download size={17} /> Download CV
-              </a>
-            </Magnetic>
-          </motion.div>
+          {/* Unified CTA & Social Block — bottom bar matches exact width of top 2 buttons */}
+          <div className="mt-8 flex w-full flex-col gap-3.5 sm:inline-flex sm:w-fit">
+            <motion.div {...fade(0.85)} className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:items-center sm:gap-4">
+              <Magnetic className="w-full sm:w-auto">
+                <button
+                  onClick={() => scrollToId('projects')}
+                  className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full border border-transparent bg-accent px-4 py-3.5 text-[13px] font-semibold text-white shadow-[0_10px_40px_-10px_var(--accent)] sm:w-auto sm:px-8 sm:py-4 sm:text-base"
+                >
+                  <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-accent to-accent-2 transition-transform duration-500 group-hover:translate-y-0" />
+                  <Play size={16} className="relative shrink-0 fill-current" />
+                  <span className="relative">View Games</span>
+                </button>
+              </Magnetic>
+              <Magnetic className="w-full sm:w-auto">
+                <a
+                  href={profile.resume}
+                  download
+                  className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/85 px-4 py-3.5 text-[13px] font-semibold backdrop-blur transition-colors hover:border-accent sm:w-auto sm:px-7 sm:py-4 sm:text-base"
+                >
+                  <Download size={16} className="shrink-0" /> Download Resume
+                </a>
+              </Magnetic>
+            </motion.div>
 
-          <motion.div {...fade(0.98)} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-            <span className="flex items-center gap-1.5">
-              <MapPin size={15} /> Lahore, Pakistan
-            </span>
-            <span className="h-4 w-px bg-line" />
-            <a href={profile.github} target="_blank" rel="noreferrer" className="text-lg transition-colors hover:text-fg" aria-label="GitHub">
-              <GithubIcon />
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="text-lg transition-colors hover:text-fg" aria-label="LinkedIn">
-              <LinkedinIcon />
-            </a>
-            <button onClick={() => scrollToId('contact')} className="flex items-center gap-1 font-medium text-fg transition-colors hover:text-accent">
-              Hire / Contact <ArrowUpRight size={15} />
-            </button>
-          </motion.div>
+            <motion.div
+              {...fade(0.98)}
+              className="flex w-full items-center justify-between gap-2 rounded-2xl border border-line bg-surface/75 px-3.5 py-2 text-xs text-muted backdrop-blur sm:px-4 sm:py-2.5 sm:text-sm"
+            >
+              <span className="flex items-center gap-1.5 font-medium">
+                <MapPin size={15} className="shrink-0 text-accent" />
+                <span>
+                  Lahore<span className="hidden min-[430px]:inline">, Pakistan</span>
+                </span>
+              </span>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-bg text-[19px] text-fg/85 transition-all hover:border-accent hover:text-accent sm:h-10 sm:w-10"
+                >
+                  <GithubIcon />
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-bg text-[19px] text-fg/85 transition-all hover:border-accent hover:text-accent sm:h-10 sm:w-10"
+                >
+                  <LinkedinIcon />
+                </a>
+                <button
+                  onClick={() => scrollToId('contact')}
+                  className="ml-1 inline-flex h-11 items-center gap-1 rounded-xl px-2.5 font-semibold text-fg transition-colors hover:text-accent sm:h-10"
+                >
+                  <span className="hidden sm:inline">Hire / </span>Contact <ArrowUpRight size={15} />
+                </button>
+              </div>
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* Right-aligned Interactive 3D Ring Model — responsive & uncut on every device */}
